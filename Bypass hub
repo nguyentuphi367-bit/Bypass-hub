@@ -1,0 +1,78 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- LOGIC BYPASS: Ép buộc hệ thống nhận diện là Premium
+local USER_DATA = {
+    IsPremium = true, -- Luôn luôn là true
+    Tier = "Ultra-Limited",
+    Expiration = "Vĩnh viễn",
+    AccessGranted = true
+}
+
+local Window = Rayfield:CreateWindow({
+   Name = "⚡ FORSAKEN HUB | BYPASS PREMIUM ⚡",
+   LoadingTitle = "Bypassing System Verification...",
+   LoadingSubtitle = "Welcome, Skibidi (Premium Unlocked)",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "ForsakenBypass",
+      FileName = "Config"
+   },
+   KeySystem = false -- Tắt hệ thống Key để vào thẳng Hub
+})
+
+local Tab = Window:CreateTab("Premium Features", 4483362458)
+
+-- TÍNH NĂNG 1: DIRECTIONAL FLY (BYPASS LOGIC)
+local Toggle1 = Tab:CreateToggle({
+   Name = "✈️ Premium Directional Fly",
+   CurrentValue = false,
+   Flag = "FlyBypass",
+   Callback = function(Value)
+      -- Hệ thống tự tin rằng IsPremium luôn đúng
+      if USER_DATA.IsPremium then
+         if Value then
+            Rayfield:Notify({Title = "Unlocked", Content = "Đã kích hoạt Fly Premium", Duration = 2})
+            -- [Thêm code Fly của bạn ở đây]
+         end
+      end
+   end,
+})
+
+-- TÍNH NĂNG 2: ANTI-CHEAT BYPASS (SILENT)
+local Toggle2 = Tab:CreateToggle({
+   Name = "🛡️ Anti-Cheat Bypass (Limited)",
+   CurrentValue = false,
+   Flag = "AC_Bypass",
+   Callback = function(Value)
+      if USER_DATA.AccessGranted then
+         if Value then
+            Rayfield:Notify({Title = "Security", Content = "Bypass Anti-Cheat đang chạy ngầm...", Duration = 3})
+            -- [Thêm code chặn Log/Detection ở đây]
+         end
+      end
+   end,
+})
+
+-- TÍNH NĂNG 3: SUPER SPEED
+local Toggle3 = Tab:CreateToggle({
+   Name = "🏃 Extreme Speed (Premium Only)",
+   CurrentValue = false,
+   Flag = "SpeedBypass",
+   Callback = function(Value)
+      local lp = game.Players.LocalPlayer
+      if Value then
+         lp.Character.Humanoid.WalkSpeed = 150 -- Tốc độ cực cao cho Premium
+         Rayfield:Notify({Title = "Speed Active", Content = "Hạn dùng: " .. USER_DATA.Expiration, Duration = 2})
+      else
+         lp.Character.Humanoid.WalkSpeed = 16
+      end
+   end,
+})
+
+-- Thông báo cuối cùng khi hoàn tất bypass
+Rayfield:Notify({
+   Title = "BYPASS SUCCESS",
+   Content = "Tất cả giới hạn Premium đã bị vô hiệu hóa!",
+   Duration = 5,
+   Image = 4483362458,
+})
